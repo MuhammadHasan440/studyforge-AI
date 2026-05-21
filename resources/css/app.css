@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-neon-blue/20;
+  }
+  
+  body {
+    @apply bg-dark-bg text-gray-100 antialiased;
+    font-feature-settings: "ss01", "ss02", "cv01", "cv02";
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-dark-navy;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-purple-glow/50 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-purple-glow;
+  }
+  
+  /* Selection color */
+  ::selection {
+    @apply bg-purple-glow/30 text-white;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl;
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-purple-glow via-neon-blue to-purple-glow bg-clip-text text-transparent;
+  }
+  
+  .glow-effect {
+    @apply shadow-glow-sm transition-all duration-300 hover:shadow-glow-md;
+  }
+  
+  .neon-border {
+    @apply border border-neon-blue/30 shadow-neon-glow;
+  }
+  
+  .card-dark {
+    @apply bg-navy/50 backdrop-blur-sm border border-purple-glow/20 rounded-xl shadow-lg;
+  }
+}
+
+@layer utilities {
+  .bg-blur {
+    backdrop-filter: blur(12px);
+  }
+  
+  .text-shadow-glow {
+    text-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+  }
+}@keyframes gradient {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.animate-gradient {
+    background-size: 300% 300%;
+    animation: gradient 3s ease infinite;
+}
+
+.bg-300\% {
+    background-size: 300%;
+}
