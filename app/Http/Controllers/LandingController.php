@@ -15,44 +15,43 @@ class LandingController extends Controller
     {
         // Feature cards data
         $features = [
-            [
-                'icon' => '📝',
-                'title' => 'AI Notes Generator',
-                'description' => 'Transform your lectures into structured, searchable notes with AI-powered summarization.',
-                'gradient' => 'from-purple-500 to-pink-500'
-            ],
-            [
-                'icon' => '❓',
-                'title' => 'Quiz Generator',
-                'description' => 'Create personalized quizzes from your notes to test your knowledge and retention.',
-                'gradient' => 'from-blue-500 to-cyan-500'
-            ],
-            [
-                'icon' => '📅',
-                'title' => 'Study Planner',
-                'description' => 'AI-optimized study schedules that adapt to your learning pace and deadlines.',
-                'gradient' => 'from-green-500 to-emerald-500'
-            ],
-            [
-                'icon' => '⏱️',
-                'title' => 'Pomodoro Timer',
-                'description' => 'Focus sessions with intelligent break reminders and productivity analytics.',
-                'gradient' => 'from-orange-500 to-red-500'
-            ],
-            [
-                'icon' => '🃏',
-                'title' => 'Flashcards',
-                'description' => 'Smart flashcards that use spaced repetition for maximum retention.',
-                'gradient' => 'from-indigo-500 to-purple-500'
-            ],
-            [
-                'icon' => '📊',
-                'title' => 'GPA Tracker',
-                'description' => 'Monitor your academic progress with predictive GPA analytics.',
-                'gradient' => 'from-yellow-500 to-orange-500'
-            ],
-        ];
-        
+    [
+        'icon' => '📝',
+        'title' => 'AI-Powered Notes',
+        'slug' => 'ai-notes',  // Add this
+        'description' => 'Generate comprehensive notes from any topic with smart summarization and key point extraction.'
+    ],
+    [
+        'icon' => '🎯',
+        'title' => 'Smart Quizzes',
+        'slug' => 'smart-quizzes',  // Add this
+        'description' => 'Personalized quizzes that adapt to your learning pace and focus on your weak areas.'
+    ],
+    [
+        'icon' => '📊',
+        'title' => 'Study Analytics',
+        'slug' => 'study-analytics',  // Add this
+        'description' => 'Track your progress with detailed insights and performance metrics.'
+    ],
+    [
+        'icon' => '🤖',
+        'title' => 'AI Assistant',
+        'slug' => 'ai-assistant',  // Add this
+        'description' => '24/7 virtual tutor to answer questions and explain difficult concepts.'
+    ],
+    [
+        'icon' => '📅',
+        'title' => 'Smart Scheduling',
+        'slug' => 'smart-scheduling',  // Add this
+        'description' => 'AI-powered study plans that optimize your learning schedule.'
+    ],
+    [
+        'icon' => '🗂️',
+        'title' => 'Flashcards',
+        'slug' => 'flashcards',  // Add this
+        'description' => 'Spaced repetition flashcards for better memory retention.'
+    ],
+];
         // Testimonials data
         $testimonials = [
             [
@@ -82,7 +81,7 @@ class LandingController extends Controller
         $pricingPlans = [
             [
                 'name' => 'Free',
-                'price' => '$0',
+                'price' => '0',
                 'period' => 'forever',
                 'description' => 'Perfect for trying out StudyForge AI',
                 'features' => [
@@ -97,7 +96,7 @@ class LandingController extends Controller
             ],
             [
                 'name' => 'Pro',
-                'price' => '$12',
+                'price' => '10,000',
                 'period' => 'per month',
                 'description' => 'For serious students who want to excel',
                 'features' => [
@@ -116,7 +115,7 @@ class LandingController extends Controller
             ],
             [
                 'name' => 'Team',
-                'price' => '$8',
+                'price' => '4000',
                 'period' => 'per seat/month',
                 'description' => 'For study groups and departments',
                 'features' => [
@@ -134,13 +133,12 @@ class LandingController extends Controller
             ],
         ];
         
-        // Statistics data
-        $statistics = [
-            ['value' => '10K+', 'label' => 'Active Students', 'icon' => '👨‍🎓'],
-            ['value' => '500K+', 'label' => 'Notes Generated', 'icon' => '📝'],
-            ['value' => '95%', 'label' => 'Study Accuracy', 'icon' => '🎯'],
-            ['value' => '24/7', 'label' => 'AI Assistant', 'icon' => '🤖'],
-        ];
+      $statistics = [
+    ['value' => '10K+', 'label' => 'Active Students', 'icon' => 'bi bi-people-fill'],
+    ['value' => '500K+', 'label' => 'Notes Generated', 'icon' => 'bi bi-file-text-fill'],
+    ['value' => '95%', 'label' => 'Study Accuracy', 'icon' => 'bi bi-crosshair'],
+    ['value' => '24/7', 'label' => 'AI Assistant', 'icon' => 'bi bi-robot'],
+];
         
         return view('landing.index', compact('features', 'testimonials', 'pricingPlans', 'statistics'));
     }

@@ -1,5 +1,5 @@
 <!-- Sidebar - No x-data wrapper here, it should be in the layout -->
-<div class="fixed inset-0 flex z-40 md:relative md:z-auto">
+<div class="inset-0 flex z-40 md:relative md:z-auto">
     <!-- Mobile sidebar backdrop -->
     <div x-show="sidebarOpen" x-transition:enter="transition-opacity ease-linear duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition-opacity ease-linear duration-300" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="fixed inset-0 bg-black/30 backdrop-blur-sm md:hidden" @click="sidebarOpen = false" style="display: none;"></div>
     

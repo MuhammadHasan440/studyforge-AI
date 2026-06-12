@@ -40,7 +40,7 @@
                         @endforeach
                     </ul>
                     
-                    <a href="#" class="block text-center px-6 py-3 rounded-lg font-semibold transition-all duration-300 {{ $plan['button_class'] }}">
+                    <a style="background: linear-gradient(135deg, #22c55e, #9333ea);" href="#" class="block text-center px-6 py-3 rounded-lg font-semibold transition-all duration-300 {{ $plan['button_class'] }}">
                         {{ $plan['button_text'] }}
                     </a>
                 </div>

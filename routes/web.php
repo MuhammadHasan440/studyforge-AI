@@ -9,7 +9,8 @@ use App\Http\Controllers\FlashcardController;
 use App\Http\Controllers\PomodoroController;
 use App\Http\Controllers\GPATrackerController;
 use App\Http\Controllers\AIAssistantController;
-use App\Http\Controllers\SettingsController;  // Add this import
+use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\FeatureController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
@@ -30,6 +31,9 @@ Route::middleware('guest')->group(function () {
     Route::get('/reset-password/{token}', [ResetPasswordController::class, 'showResetForm'])->name('password.reset');
     Route::post('/reset-password', [ResetPasswordController::class, 'reset'])->name('password.update');
 });
+
+// Feature Redirect Route (Public - handles auth check internally)
+Route::get('/feature/{feature}', [FeatureController::class, 'redirect'])->name('feature.redirect');
 
 // Authenticated Routes (Single group with all features)
 Route::middleware('auth')->group(function () {
