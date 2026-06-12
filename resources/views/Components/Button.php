@@ -21,13 +21,16 @@ class Button extends Component
     
     public function classes()
     {
-        $baseClasses = 'inline-flex items-center justify-center font-semibold transition-all duration-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-dark-bg';
+        $baseClasses = 'inline-flex items-center justify-center font-semibold transition-all duration-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white';
         
         $variants = [
-            'primary' => 'bg-gradient-to-r from-purple-glow to-neon-blue text-white hover:shadow-glow-md',
-            'secondary' => 'bg-dark-navy border border-purple-glow/50 text-gray-300 hover:bg-purple-glow/20',
-            'outline' => 'border-2 border-neon-blue text-neon-blue hover:bg-neon-blue/10',
-            'ghost' => 'text-gray-400 hover:text-neon-blue',
+            'primary' => 'bg-gradient-to-r from-green-500 to-purple-600 text-white hover:shadow-lg',
+            'secondary' => 'bg-white border border-gray-200 text-gray-700 hover:bg-gradient-to-r hover:from-green-50 hover:to-purple-50',
+            'outline' => 'border-2 border-green-500 text-green-600 hover:bg-green-50',
+            'ghost' => 'text-gray-600 hover:text-green-600',
+            'danger' => 'bg-red-600 text-white hover:bg-red-700',
+            'success' => 'bg-green-600 text-white hover:bg-green-700',
+            'warning' => 'bg-yellow-500 text-white hover:bg-yellow-600',
         ];
         
         $sizes = [

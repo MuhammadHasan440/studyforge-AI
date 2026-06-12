@@ -9,20 +9,20 @@
     <div x-data="pomodoroTimer()" x-init="init()" class="space-y-6">
         
         <!-- Timer Card -->
-        <div class="glass rounded-2xl p-8 relative overflow-hidden">
+        <div class="bg-white rounded-2xl shadow-md border border-gray-200 p-8 relative overflow-hidden">
             <!-- Background Glow Effect -->
-            <div class="absolute inset-0 bg-gradient-to-br from-purple-600/10 to-blue-500/10"></div>
-            <div x-show="isActive" class="absolute inset-0 bg-purple-600/5 animate-pulse"></div>
+            <div class="absolute inset-0 bg-gradient-to-br from-green-500/5 to-purple-600/5"></div>
+            <div x-show="isActive" class="absolute inset-0 bg-green-500/5 animate-pulse"></div>
             
             <!-- Mode Badge -->
             <div class="text-center mb-6">
-                <span x-show="mode === 'focus'" class="inline-block px-4 py-1 bg-purple-600/20 text-purple-400 rounded-full text-sm font-semibold">
+                <span x-show="mode === 'focus'" class="inline-block px-4 py-1 bg-gradient-to-r from-green-100 to-purple-100 text-green-700 rounded-full text-sm font-semibold">
                     🎯 FOCUS SESSION
                 </span>
-                <span x-show="mode === 'shortBreak'" class="inline-block px-4 py-1 bg-green-600/20 text-green-400 rounded-full text-sm font-semibold">
+                <span x-show="mode === 'shortBreak'" class="inline-block px-4 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold">
                     ☕ SHORT BREAK
                 </span>
-                <span x-show="mode === 'longBreak'" class="inline-block px-4 py-1 bg-blue-600/20 text-blue-400 rounded-full text-sm font-semibold">
+                <span x-show="mode === 'longBreak'" class="inline-block px-4 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-semibold">
                     🌿 LONG BREAK
                 </span>
             </div>
@@ -32,21 +32,21 @@
                 <div class="relative inline-block">
                     <!-- Progress Ring SVG -->
                     <svg class="w-64 h-64 md:w-80 md:h-80 transform -rotate-90">
-                        <circle cx="50%" cy="50%" r="45%" stroke="rgba(139, 92, 246, 0.1)" stroke-width="8" fill="none"/>
+                        <circle cx="50%" cy="50%" r="45%" stroke="#e2e8f0" stroke-width="8" fill="none"/>
                         <circle cx="50%" cy="50%" r="45%" stroke="url(#gradient)" stroke-width="8" fill="none" 
                                 :stroke-dasharray="circumference" 
                                 :stroke-dashoffset="strokeDashOffset"
                                 class="transition-all duration-1000"/>
                         <defs>
                             <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#8b5cf6"/>
-                                <stop offset="100%" stop-color="#00f3ff"/>
+                                <stop offset="0%" stop-color="#22c55e"/>
+                                <stop offset="100%" stop-color="#8b5cf6"/>
                             </linearGradient>
                         </defs>
                     </svg>
                     <div class="absolute inset-0 flex flex-col items-center justify-center">
-                        <div class="text-5xl md:text-7xl font-bold text-white font-mono" x-text="displayTime"></div>
-                        <div class="text-gray-400 text-sm mt-2">remaining</div>
+                        <div class="text-5xl md:text-7xl font-bold text-gray-900 font-mono" x-text="displayTime"></div>
+                        <div class="text-gray-500 text-sm mt-2">remaining</div>
                     </div>
                 </div>
             </div>
@@ -55,50 +55,50 @@
             <div class="text-center mb-6">
                 <input type="text" x-model="sessionTitle" 
                     placeholder="What are you working on?" 
-                    class="text-center bg-transparent text-gray-300 placeholder-gray-600 focus:outline-none text-lg">
+                    class="text-center bg-transparent text-gray-700 placeholder-gray-400 focus:outline-none text-lg border-b border-gray-200 focus:border-green-500">
             </div>
             
             <!-- Control Buttons -->
-            <div class="flex justify-center gap-4 mb-8">
+            <div class="flex justify-center gap-4 mb-8 flex-wrap">
                 <button x-show="!isRunning && !isPaused" @click="startTimer()"
-                    class="px-8 py-3 bg-gradient-to-r from-purple-600 to-blue-500 text-white rounded-lg hover:shadow-glow-md transition-all transform hover:scale-105">
+                    class="px-8 py-3 bg-gradient-to-r from-green-500 to-purple-600 text-white rounded-lg hover:shadow-lg transition-all transform hover:scale-105 font-semibold">
                     ▶ Start
                 </button>
                 <button x-show="isRunning" @click="pauseTimer()"
-                    class="px-8 py-3 bg-yellow-600/20 text-yellow-400 rounded-lg hover:bg-yellow-600/30 transition-all transform hover:scale-105">
+                    class="px-8 py-3 bg-yellow-100 text-yellow-700 rounded-lg hover:bg-yellow-200 transition-all transform hover:scale-105 font-semibold">
                     ⏸ Pause
                 </button>
                 <button x-show="isPaused" @click="resumeTimer()"
-                    class="px-8 py-3 bg-green-600/20 text-green-400 rounded-lg hover:bg-green-600/30 transition-all transform hover:scale-105">
+                    class="px-8 py-3 bg-green-100 text-green-700 rounded-lg hover:bg-green-200 transition-all transform hover:scale-105 font-semibold">
                     ▶ Resume
                 </button>
                 <button @click="resetTimer()"
-                    class="px-8 py-3 bg-red-600/20 text-red-400 rounded-lg hover:bg-red-600/30 transition-all transform hover:scale-105">
+                    class="px-8 py-3 bg-red-100 text-red-700 rounded-lg hover:bg-red-200 transition-all transform hover:scale-105 font-semibold">
                     ⟳ Reset
                 </button>
             </div>
             
             <!-- Stats Display -->
-            <div class="grid grid-cols-3 gap-4 text-center pt-6 border-t border-purple-glow/20">
+            <div class="grid grid-cols-3 gap-4 text-center pt-6 border-t border-gray-200">
                 <div>
-                    <div class="text-2xl font-bold gradient-text" x-text="cycles"></div>
+                    <div class="text-2xl font-bold bg-gradient-to-r from-green-600 to-purple-600 bg-clip-text text-transparent" x-text="cycles"></div>
                     <div class="text-xs text-gray-500">Cycles</div>
                 </div>
                 <div>
-                    <div class="text-2xl font-bold gradient-text" x-text="totalFocusMinutes"></div>
+                    <div class="text-2xl font-bold bg-gradient-to-r from-green-600 to-purple-600 bg-clip-text text-transparent" x-text="totalFocusMinutes"></div>
                     <div class="text-xs text-gray-500">Focus Minutes</div>
                 </div>
                 <div>
-                    <div class="text-2xl font-bold gradient-text" x-text="mode === 'focus' ? workDuration : (mode === 'shortBreak' ? shortBreakDuration : longBreakDuration)"></div>
+                    <div class="text-2xl font-bold bg-gradient-to-r from-green-600 to-purple-600 bg-clip-text text-transparent" x-text="mode === 'focus' ? workDuration : (mode === 'shortBreak' ? shortBreakDuration : longBreakDuration)"></div>
                     <div class="text-xs text-gray-500">Minutes</div>
                 </div>
             </div>
         </div>
         
         <!-- Settings Panel -->
-        <div class="glass rounded-2xl p-6">
-            <h2 class="text-xl font-bold text-white mb-4 flex items-center">
-                <svg class="w-6 h-6 mr-2 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div class="bg-white rounded-2xl shadow-md border border-gray-200 p-6">
+            <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+                <svg class="w-6 h-6 mr-2 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
                 </svg>
@@ -106,26 +106,26 @@
             </h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div>
-                    <label class="block text-gray-300 text-sm font-medium mb-2">Focus Time</label>
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Focus Time</label>
                     <select x-model="workDuration" @change="resetTimer()"
-                        class="w-full px-4 py-2 bg-dark-navy/50 border border-purple-glow/30 rounded-lg text-purple focus:outline-none focus:border-purple-500 transition-all">
+                        class="w-full px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg text-gray-900 focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-500/20 transition-all">
                         <option value="25">25 minutes</option>
                         <option value="45">45 minutes</option>
                         <option value="60">60 minutes</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block text-gray-300 text-sm font-medium mb-2">Short Break</label>
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Short Break</label>
                     <select x-model="shortBreakDuration" @change="resetTimer()"
-                        class="w-full px-4 py-2 bg-dark-navy/50 border border-purple-glow/30 rounded-lg text-purple focus:outline-none focus:border-purple-500 transition-all">
+                        class="w-full px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg text-gray-900 focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-500/20 transition-all">
                         <option value="5">5 minutes</option>
                         <option value="10">10 minutes</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block text-gray-300 text-sm font-medium mb-2">Long Break</label>
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Long Break</label>
                     <select x-model="longBreakDuration" @change="resetTimer()"
-                        class="w-full px-4 py-2 bg-dark-navy/50 border border-purple-glow/30 rounded-lg text-purple focus:outline-none focus:border-purple-500 transition-all">
+                        class="w-full px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg text-gray-900 focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-500/20 transition-all">
                         <option value="15">15 minutes</option>
                         <option value="20">20 minutes</option>
                     </select>
@@ -135,35 +135,35 @@
         
         <!-- Analytics Section -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="glass rounded-2xl p-6 text-center">
+            <div class="bg-white rounded-2xl shadow-md border border-gray-200 p-6 text-center">
                 <div class="text-3xl mb-2">📊</div>
-                <div class="text-3xl font-bold gradient-text" x-text="todayFocusMinutes"></div>
-                <div class="text-gray-400 text-sm mt-1">Today's Focus Minutes</div>
+                <div class="text-3xl font-bold bg-gradient-to-r from-green-600 to-purple-600 bg-clip-text text-transparent" x-text="todayFocusMinutes"></div>
+                <div class="text-gray-600 text-sm mt-1">Today's Focus Minutes</div>
             </div>
-            <div class="glass rounded-2xl p-6 text-center">
+            <div class="bg-white rounded-2xl shadow-md border border-gray-200 p-6 text-center">
                 <div class="text-3xl mb-2">📈</div>
-                <div class="text-3xl font-bold gradient-text" x-text="weeklyFocusHours"></div>
-                <div class="text-gray-400 text-sm mt-1">Weekly Focus Hours</div>
+                <div class="text-3xl font-bold bg-gradient-to-r from-green-600 to-purple-600 bg-clip-text text-transparent" x-text="weeklyFocusHours"></div>
+                <div class="text-gray-600 text-sm mt-1">Weekly Focus Hours</div>
             </div>
-            <div class="glass rounded-2xl p-6 text-center">
+            <div class="bg-white rounded-2xl shadow-md border border-gray-200 p-6 text-center">
                 <div class="text-3xl mb-2">✅</div>
-                <div class="text-3xl font-bold gradient-text" x-text="totalCompletedSessions"></div>
-                <div class="text-gray-400 text-sm mt-1">Total Sessions</div>
+                <div class="text-3xl font-bold bg-gradient-to-r from-green-600 to-purple-600 bg-clip-text text-transparent" x-text="totalCompletedSessions"></div>
+                <div class="text-gray-600 text-sm mt-1">Total Sessions</div>
             </div>
         </div>
         
         <!-- Recent Sessions -->
-        <div class="glass rounded-2xl p-6">
-            <h2 class="text-xl font-bold text-white mb-4">Recent Sessions</h2>
+        <div class="bg-white rounded-2xl shadow-md border border-gray-200 p-6">
+            <h2 class="text-xl font-bold text-gray-900 mb-4">Recent Sessions</h2>
             <div class="space-y-3">
                 <template x-for="session in recentSessions" :key="session.id">
-                    <div class="flex items-center justify-between p-3 bg-dark-navy/50 rounded-lg">
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg border border-gray-200">
                         <div>
-                            <p class="text-white font-medium" x-text="session.title || 'Focus Session'"></p>
+                            <p class="text-gray-900 font-medium" x-text="session.title || 'Focus Session'"></p>
                             <p class="text-gray-500 text-xs" x-text="session.formatted_date"></p>
                         </div>
                         <div class="text-right">
-                            <p class="text-purple-400 font-semibold" x-text="session.total_focus_minutes + ' mins'"></p>
+                            <p class="text-green-600 font-semibold" x-text="session.total_focus_minutes + ' mins'"></p>
                             <p class="text-gray-500 text-xs" x-text="session.completed_cycles + ' cycles'"></p>
                         </div>
                     </div>

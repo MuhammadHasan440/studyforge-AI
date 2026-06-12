@@ -1,19 +1,19 @@
-<section id="testimonials" class="py-24 bg-gradient-to-b from-navy/30 to-dark-bg">
+<section id="testimonials" class="py-24 bg-gradient-to-b from-soft-green/30 to-white">
     <div class="container-custom">
         <div class="text-center max-w-3xl mx-auto mb-16">
             <h2 class="text-4xl md:text-5xl font-bold mb-4 gradient-text">
                 Loved by Students Worldwide
             </h2>
-            <p class="text-xl text-gray-300">
+            <p class="text-xl text-gray-600">
                 Join thousands of students who have transformed their study habits.
             </p>
         </div>
         
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             @foreach($testimonials as $testimonial)
-            <div class="group relative bg-navy/50 backdrop-blur-sm rounded-2xl p-6 border border-purple-glow/20 hover:border-purple-glow/50 transition-all duration-300">
+            <div class="group relative bg-white rounded-2xl p-6 border border-gray-200 hover:border-green-300 transition-all duration-300 hover:shadow-xl">
                 <!-- Quote Icon -->
-                <div class="text-6xl text-purple-glow/20 absolute top-4 right-4">"</div>
+                <div class="text-6xl text-green-500/10 absolute top-4 right-4">"</div>
                 
                 <!-- Rating -->
                 <div class="flex mb-4">
@@ -25,16 +25,16 @@
                 </div>
                 
                 <!-- Content -->
-                <p class="text-gray-300 mb-6 relative z-10">"{{ $testimonial['content'] }}"</p>
+                <p class="text-gray-700 mb-6 relative z-10">"{{ $testimonial['content'] }}"</p>
                 
                 <!-- Author -->
                 <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 rounded-full bg-gradient-to-r from-purple-glow to-neon-blue flex items-center justify-center text-white font-bold">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-r from-green-500 to-purple-600 flex items-center justify-center text-white font-bold">
                         {{ $testimonial['avatar'] }}
                     </div>
                     <div>
-                        <div class="text-white font-semibold">{{ $testimonial['name'] }}</div>
-                        <div class="text-gray-400 text-sm">{{ $testimonial['role'] }}</div>
+                        <div class="text-gray-900 font-semibold">{{ $testimonial['name'] }}</div>
+                        <div class="text-gray-500 text-sm">{{ $testimonial['role'] }}</div>
                     </div>
                 </div>
             </div>

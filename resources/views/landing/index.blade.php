@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="light">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,25 +18,24 @@
             theme: {
                 extend: {
                     colors: {
-                        'dark-bg': '#0a0a0f',
-                        'navy': '#0f172a',
-                        'dark-navy': '#0a0f1c',
-                        'neon-blue': '#00f3ff',
-                        'neon-blue-dark': '#00c4d4',
+                        'light-bg': '#f8fafc',
+                        'white-card': '#ffffff',
+                        'soft-green': '#f0fdf4',
+                        'soft-purple': '#f3e8ff',
+                        'neon-green': '#22c55e',
+                        'neon-green-dark': '#16a34a',
                         'purple-glow': '#8b5cf6',
-                        'purple-glow-dark': '#6d28d9',
-                        'glow': '#a855f7',
+                        'purple-glow-dark': '#7c3aed',
                     },
                     fontFamily: {
                         'sans': ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
                         'display': ['Poppins', 'Inter', 'sans-serif'],
                     },
                     boxShadow: {
-                        'glow-sm': '0 0 10px rgba(139, 92, 246, 0.3)',
-                        'glow-md': '0 0 20px rgba(139, 92, 246, 0.4)',
-                        'glow-lg': '0 0 30px rgba(139, 92, 246, 0.5)',
-                        'glow-xl': '0 0 40px rgba(139, 92, 246, 0.6)',
-                        'neon-glow': '0 0 15px rgba(0, 243, 255, 0.5)',
+                        'glow-sm': '0 0 10px rgba(34, 197, 94, 0.2)',
+                        'glow-md': '0 0 20px rgba(139, 92, 246, 0.15)',
+                        'glow-lg': '0 0 30px rgba(34, 197, 94, 0.15)',
+                        'glow-xl': '0 0 40px rgba(139, 92, 246, 0.2)',
                     },
                     animation: {
                         'glow-pulse': 'glowPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
@@ -74,36 +73,36 @@
         }
         
         * {
-            border-color: rgba(0, 243, 255, 0.2);
+            border-color: rgba(34, 197, 94, 0.15);
         }
         
         body {
-            background-color: #0a0a0f;
-            color: #f3f4f6;
+            background: linear-gradient(135deg, #f0fdf4 0%, #f3e8ff 100%);
+            color: #1e293b;
         }
         
-        /* Custom scrollbar */
+        /* Custom scrollbar for light theme */
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
         }
         
         ::-webkit-scrollbar-track {
-            background: #0a0f1c;
+            background: #e2e8f0;
         }
         
         ::-webkit-scrollbar-thumb {
-            background: rgba(139, 92, 246, 0.5);
+            background: linear-gradient(135deg, #22c55e, #8b5cf6);
             border-radius: 9999px;
         }
         
         ::-webkit-scrollbar-thumb:hover {
-            background: #8b5cf6;
+            background: linear-gradient(135deg, #16a34a, #7c3aed);
         }
         
         ::selection {
-            background: rgba(139, 92, 246, 0.3);
-            color: white;
+            background: rgba(139, 92, 246, 0.2);
+            color: #1e293b;
         }
         
         .container-custom {
@@ -130,7 +129,7 @@
         }
         
         .gradient-text {
-            background: linear-gradient(135deg, #8b5cf6, #00f3ff, #8b5cf6);
+            background: linear-gradient(135deg, #22c55e, #8b5cf6, #22c55e);
             background-clip: text;
             -webkit-background-clip: text;
             color: transparent;
@@ -139,6 +138,23 @@
         .bg-blur {
             backdrop-filter: blur(12px);
         }
+        
+        /* Light theme glass effect */
+        .glass-light {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+        }
+        
+        /* Card hover effect */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+        }
     </style>
     
     <!-- Fonts -->
@@ -146,7 +162,7 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="font-sans antialiased bg-dark-bg overflow-x-hidden">
+<body class="font-sans antialiased overflow-x-hidden">
     
     @include('landing.partials.navbar')
     @include('landing.partials.hero')
@@ -171,10 +187,12 @@
             });
         });
         
-        // Dark mode toggle functionality
+        // Theme toggle functionality
         if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.documentElement.classList.add('dark');
+            document.documentElement.classList.remove('light');
         } else {
+            document.documentElement.classList.add('light');
             document.documentElement.classList.remove('dark');
         }
         

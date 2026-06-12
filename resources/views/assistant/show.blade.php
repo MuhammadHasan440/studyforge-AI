@@ -4,27 +4,27 @@
 
 @section('content')
 <div class="h-full w-full" style="height: calc(100vh - 80px);">
-    <div class="glass rounded-2xl overflow-hidden h-full">
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-200 h-full">
         <div class="grid grid-cols-1 lg:grid-cols-4 h-full">
             <!-- Sidebar -->
-            <div class="border-r border-purple-glow/20 p-4 overflow-y-auto">
-                <a href="{{ route('assistant.index') }}" class="w-full mb-4 px-4 py-2 bg-gradient-to-r from-purple-600 to-blue-500 text-white rounded-lg hover:shadow-glow-md transition-all text-center block">
+            <div class="border-r border-gray-200 bg-gray-50/50 p-4 overflow-y-auto">
+                <a href="{{ route('assistant.index') }}" class="w-full mb-4 px-4 py-2 bg-gradient-to-r from-green-500 to-purple-600 text-white rounded-lg hover:shadow-lg transition-all text-center block font-medium">
                     + New Chat
                 </a>
                 
                 <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Recent Conversations</h3>
                 <div class="space-y-2">
                     @foreach($conversations as $conv)
-                    <a href="{{ route('assistant.show', $conv) }}" class="group block p-3 rounded-lg hover:bg-white/5 transition-all {{ $conv->id === $conversation->id ? 'bg-purple-600/20 border border-purple-500/30' : '' }}">
+                    <a href="{{ route('assistant.show', $conv) }}" class="group block p-3 rounded-lg transition-all {{ $conv->id === $conversation->id ? 'bg-gradient-to-r from-green-50 to-purple-50 border border-green-200' : 'hover:bg-gray-100' }}">
                         <div class="flex items-start justify-between">
                             <div class="flex-1">
-                                <p class="text-sm text-white truncate">{{ $conv->title }}</p>
+                                <p class="text-sm {{ $conv->id === $conversation->id ? 'text-green-700 font-semibold' : 'text-gray-900' }}">{{ $conv->title }}</p>
                                 <p class="text-xs text-gray-500">{{ $conv->formatted_date }}</p>
                             </div>
                             <form action="{{ route('assistant.destroy', $conv) }}" method="POST" onsubmit="return confirm('Delete this conversation?')">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="opacity-0 group-hover:opacity-100 text-red-400 hover:text-red-300 transition">
+                                <button type="submit" class="opacity-0 group-hover:opacity-100 text-red-500 hover:text-red-700 transition">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
                                     </svg>
@@ -39,13 +39,13 @@
             <!-- Chat Area -->
             <div class="lg:col-span-3 flex flex-col h-full min-h-0" x-data="chatAssistant()" x-init="init()">
                 <!-- Messages Container - Only this scrolls -->
-                <div class="flex-1 min-h-0 overflow-y-auto p-6 space-y-4" x-ref="chatMessages" 
+                <div class="flex-1 min-h-0 overflow-y-auto p-6 space-y-4 bg-gradient-to-br from-green-50/30 to-purple-50/30" x-ref="chatMessages" 
                      style="overflow-y: auto !important; min-height: 0;">
                     @foreach($messages as $message)
                     <div class="chat-message {{ $message->isUser() ? 'text-right' : 'text-left' }} mb-4">
                         <div class="inline-block max-w-[85%] {{ $message->isUser() ? 'ml-auto' : 'mr-auto' }}">
-                            <div class="rounded-2xl p-4 {{ $message->isUser() ? 'bg-gradient-to-r from-purple-600 to-blue-500 text-white' : 'glass' }}">
-                              <p class="text-white whitespace-pre-wrap break-all overflow-wrap-anywhere">{{ $message->message }}</p>
+                            <div class="rounded-2xl p-4 {{ $message->isUser() ? 'bg-gradient-to-r from-green-500 to-purple-600 text-white' : 'bg-gray-100 text-gray-900' }}">
+                                <p class="whitespace-pre-wrap break-all overflow-wrap-anywhere {{ $message->isUser() ? 'text-white' : 'text-gray-900' }}">{{ $message->message }}</p>
                             </div>
                             <p class="text-xs text-gray-500 mt-1 {{ $message->isUser() ? 'text-right' : 'text-left' }}">
                                 {{ $message->formatted_date }}
@@ -56,14 +56,14 @@
                 </div>
                 
                 <!-- Input Area - Fixed at bottom -->
-                <div class="border-t border-purple-glow/20 p-4 bg-dark-navy/30 flex-shrink-0">
+                <div class="border-t border-gray-200 p-4 bg-white flex-shrink-0">
                     <form @submit.prevent="sendMessage()" class="flex gap-3">
                         <textarea x-model="currentMessage" @keydown.enter.prevent="if(!$event.shiftKey){sendMessage();}" 
                             placeholder="Ask me anything..." rows="1"
-                            class="flex-1 px-4 py-3 bg-dark-navy/50 border border-purple-glow/30 rounded-lg text-purple placeholder-gray-500 focus:outline-none focus:border-purple-500 transition-all resize-none"
+                            class="flex-1 px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-500/20 transition-all resize-none"
                             style="min-height: 50px; max-height: 120px;"></textarea>
                         <button type="submit" :disabled="isLoading || !currentMessage.trim()"
-                            class="px-6 py-3 bg-gradient-to-r from-purple-600 to-blue-500 text-white rounded-lg hover:shadow-glow-md transition-all disabled:opacity-50 disabled:cursor-not-allowed flex-shrink-0">
+                            class="px-6 py-3 bg-gradient-to-r from-green-500 to-purple-600 text-white rounded-lg hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed flex-shrink-0 font-medium">
                             <span x-show="!isLoading">Send</span>
                             <span x-show="isLoading" class="inline-flex items-center">
                                 <svg class="w-5 h-5 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -97,17 +97,17 @@
 }
 
 .flex-1.overflow-y-auto::-webkit-scrollbar-track {
-    background: rgba(15, 23, 42, 0.5);
+    background: #f1f5f9;
     border-radius: 10px;
 }
 
 .flex-1.overflow-y-auto::-webkit-scrollbar-thumb {
-    background: rgba(139, 92, 246, 0.5);
+    background: linear-gradient(135deg, #22c55e, #8b5cf6);
     border-radius: 10px;
 }
 
 .flex-1.overflow-y-auto::-webkit-scrollbar-thumb:hover {
-    background: rgba(139, 92, 246, 0.8);
+    background: linear-gradient(135deg, #16a34a, #7c3aed);
 }
 
 /* Text wrapping */
@@ -223,10 +223,10 @@ function chatAssistant() {
             messageDiv.className = `chat-message ${role === 'user' ? 'text-right' : 'text-left'} mb-4`;
             
             const bubbleClass = role === 'user' 
-                ? 'bg-gradient-to-r from-purple-600 to-blue-500 text-white ml-auto' 
+                ? 'bg-gradient-to-r from-green-500 to-purple-600 text-white ml-auto' 
                 : role === 'error' 
-                    ? 'bg-red-600/20 text-red-400 border border-red-500/30'
-                    : 'glass';
+                    ? 'bg-red-100 text-red-700 border border-red-200'
+                    : 'bg-gray-100 text-gray-900';
             
             const alignment = role === 'user' ? 'ml-auto' : 'mr-auto';
             
@@ -237,7 +237,7 @@ function chatAssistant() {
             messageDiv.innerHTML = `
                 <div class="inline-block max-w-[85%] ${alignment}">
                     <div class="rounded-2xl p-4 ${bubbleClass}">
-                        <p class="whitespace-pre-wrap break-words text-white">${formattedContent}</p>
+                        <p class="whitespace-pre-wrap break-words ${role === 'user' ? 'text-white' : role === 'error' ? 'text-red-700' : 'text-gray-900'}">${formattedContent}</p>
                     </div>
                     <p class="text-xs text-gray-500 mt-1 ${role === 'user' ? 'text-right' : 'text-left'}">
                         ${new Date().toLocaleTimeString()}
