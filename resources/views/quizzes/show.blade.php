@@ -63,16 +63,20 @@
     
     @if($quiz->status == 'completed')
         @if(!$isAttempted)
-        <!-- Quiz Form -->
-        <form action="{{ route('quizzes.submit', $quiz) }}" method="POST" x-data="{ 
-            confirmed: false,
-            submitQuiz() {
-                if(confirm('Are you sure you want to submit your answers?')) {
-                    this.confirmed = true;
-                    this.$el.submit();
-                }
+       <form
+    x-ref="quizForm"
+    action="{{ route('quizzes.submit', $quiz) }}"
+    method="POST"
+    x-data="{
+        confirmed: false,
+        submitQuiz() {
+            if(confirm('Are you sure you want to submit your answers?')) {
+                this.confirmed = true;
+                this.$refs.quizForm.submit();
             }
-        }">
+        }
+    }"
+>
             @csrf
             <div class="space-y-6">
                 @foreach($quiz->quiz_data['questions'] as $index => $question)
